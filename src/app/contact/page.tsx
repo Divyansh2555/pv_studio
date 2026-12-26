@@ -19,17 +19,60 @@ import { motion } from "framer-motion";
 
 import pgman from "@/src/assets/about/pgman.png";
 
-
 export default function Contact() {
+
+  // WhatsApp Number
+  const WHATSAPP_NUMBER = "918604885021";
+
+  // WhatsApp Form Submit
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const phone = formData.get("phone") as string;
+    const eventDate = formData.get("eventDate") as string;
+    const service = formData.get("service") as string;
+    const message = formData.get("message") as string;
+
+    const whatsappMessage = `
+Hello! I want to enquire about your photography services.
+
+Name: ${name}
+
+Email: ${email}
+
+Phone: ${phone}
+
+Event Date: ${eventDate}
+
+Service: ${service}
+
+Project Details:
+${message}
+
+Thank you!
+`;
+
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    window.open(whatsappURL, "_blank");
+
+    form.reset();
+  };
+
   return (
     <>
       <Header />
 
       <main className="relative min-h-screen overflow-hidden bg-white">
 
-        {/* =====================================================
-            FIXED BACKGROUND IMAGE
-        ===================================================== */}
+        {/* FIXED BACKGROUND IMAGE */}
 
         <div className="pointer-events-none fixed inset-0 -z-10">
 
@@ -42,18 +85,13 @@ export default function Contact() {
             className="object-cover object-center"
           />
 
-          {/* White Overlay */}
           <div className="absolute inset-0 bg-white/65" />
 
-          {/* Soft White Fade */}
           <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/50 to-white/80" />
 
         </div>
 
-
-        {/* =====================================================
-            HERO
-        ===================================================== */}
+        {/* HERO */}
 
         <motion.section
           initial={{
@@ -99,19 +137,13 @@ export default function Contact() {
 
         </motion.section>
 
-
-        {/* =====================================================
-            CONTACT SECTION
-        ===================================================== */}
+        {/* CONTACT SECTION */}
 
         <section className="relative px-6 pb-20 lg:pb-28">
 
           <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr]">
 
-
-            {/* =================================================
-                LEFT SIDE
-            ================================================= */}
+            {/* LEFT SIDE */}
 
             <motion.div
               initial={{
@@ -151,12 +183,12 @@ export default function Contact() {
                 project.
               </p>
 
-
               {/* Contact Details */}
+
               <div className="mt-8 space-y-5">
 
-
                 {/* Location */}
+
                 <div className="flex items-start gap-4">
 
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8A96A] text-white shadow-sm">
@@ -170,15 +202,15 @@ export default function Contact() {
                     </p>
 
                     <p className="mt-1 text-sm text-zinc-600">
-                      Agra, Uttar Pradesh, India
+                      Prayagrag, Uttar Pradesh, India
                     </p>
 
                   </div>
 
                 </div>
 
-
                 {/* Phone */}
+
                 <div className="flex items-start gap-4">
 
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8A96A] text-white shadow-sm">
@@ -192,15 +224,15 @@ export default function Contact() {
                     </p>
 
                     <p className="mt-1 text-sm text-zinc-600">
-                      +91 98765 43210
+                      +91 8604885021
                     </p>
 
                   </div>
 
                 </div>
 
-
                 {/* Email */}
+
                 <div className="flex items-start gap-4">
 
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8A96A] text-white shadow-sm">
@@ -214,15 +246,15 @@ export default function Contact() {
                     </p>
 
                     <p className="mt-1 text-sm text-zinc-600">
-                      hello@yourstudio.com
+                      singhmanash540@gmail.com
                     </p>
 
                   </div>
 
                 </div>
 
-
                 {/* Working Hours */}
+
                 <div className="flex items-start gap-4">
 
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C8A96A] text-white shadow-sm">
@@ -249,12 +281,12 @@ export default function Contact() {
 
               </div>
 
-
               {/* Divider */}
+
               <div className="my-8 h-px bg-zinc-200" />
 
-
               {/* Social */}
+
               <div>
 
                 <p className="text-sm font-semibold text-zinc-900">
@@ -283,10 +315,7 @@ export default function Contact() {
 
             </motion.div>
 
-
-            {/* =================================================
-                RIGHT FORM
-            ================================================= */}
+            {/* RIGHT FORM */}
 
             <motion.div
               initial={{
@@ -325,11 +354,15 @@ export default function Contact() {
 
               </div>
 
+              {/* WHATSAPP FORM */}
 
-              <form className="mt-8 space-y-6">
-
+              <form
+                onSubmit={handleSubmit}
+                className="mt-8 space-y-6"
+              >
 
                 {/* Name + Email */}
+
                 <div className="grid gap-6 sm:grid-cols-2">
 
                   <div>
@@ -340,12 +373,13 @@ export default function Contact() {
 
                     <input
                       type="text"
+                      name="name"
+                      required
                       placeholder="Enter your name"
                       className="w-full rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                     />
 
                   </div>
-
 
                   <div>
 
@@ -355,6 +389,8 @@ export default function Contact() {
 
                     <input
                       type="email"
+                      name="email"
+                      required
                       placeholder="Enter your email"
                       className="w-full rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                     />
@@ -363,8 +399,8 @@ export default function Contact() {
 
                 </div>
 
-
                 {/* Phone + Date */}
+
                 <div className="grid gap-6 sm:grid-cols-2">
 
                   <div>
@@ -375,12 +411,13 @@ export default function Contact() {
 
                     <input
                       type="tel"
+                      name="phone"
+                      required
                       placeholder="+91 98765 43210"
                       className="w-full rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                     />
 
                   </div>
-
 
                   <div>
 
@@ -391,6 +428,8 @@ export default function Contact() {
 
                     <input
                       type="date"
+                      name="eventDate"
+                      required
                       className="w-full rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-600 outline-none transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                     />
 
@@ -398,8 +437,8 @@ export default function Contact() {
 
                 </div>
 
-
                 {/* Service */}
+
                 <div>
 
                   <label className="mb-2 block text-sm font-medium text-zinc-700">
@@ -407,7 +446,9 @@ export default function Contact() {
                   </label>
 
                   <select
+                    name="service"
                     defaultValue=""
+                    required
                     className="w-full rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-600 outline-none transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                   >
 
@@ -415,27 +456,27 @@ export default function Contact() {
                       Select a service
                     </option>
 
-                    <option value="photography">
+                    <option value="Photography">
                       Photography
                     </option>
 
-                    <option value="videography">
+                    <option value="Videography">
                       Videography
                     </option>
 
-                    <option value="wedding">
+                    <option value="Wedding Photography">
                       Wedding Photography
                     </option>
 
-                    <option value="pre-wedding">
+                    <option value="Pre-Wedding Shoot">
                       Pre-Wedding Shoot
                     </option>
 
-                    <option value="event">
+                    <option value="Event Coverage">
                       Event Coverage
                     </option>
 
-                    <option value="commercial">
+                    <option value="Commercial Shoot">
                       Commercial Shoot
                     </option>
 
@@ -443,8 +484,8 @@ export default function Contact() {
 
                 </div>
 
-
                 {/* Message */}
+
                 <div>
 
                   <label className="mb-2 block text-sm font-medium text-zinc-700">
@@ -452,15 +493,17 @@ export default function Contact() {
                   </label>
 
                   <textarea
+                    name="message"
                     rows={6}
+                    required
                     placeholder="Tell us about your event, location, requirements..."
                     className="w-full resize-none rounded-xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400 transition focus:border-[#C8A96A] focus:ring-2 focus:ring-[#C8A96A]/20"
                   />
 
                 </div>
 
-
                 {/* Submit */}
+
                 <button
                   type="submit"
                   className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#C8A96A] px-6 py-4 font-semibold text-white shadow-md transition hover:bg-[#B08D3C] hover:shadow-lg"
@@ -483,10 +526,7 @@ export default function Contact() {
 
         </section>
 
-
-        {/* =====================================================
-            SERVICES
-        ===================================================== */}
+        {/* SERVICES */}
 
         <section className="relative border-y border-white/60 bg-white/70 px-6 py-20 backdrop-blur-sm">
 
@@ -521,11 +561,10 @@ export default function Contact() {
 
             </motion.div>
 
-
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-
               {/* Photography */}
+
               <motion.div
                 whileHover={{
                   y: -8,
@@ -551,8 +590,8 @@ export default function Contact() {
 
               </motion.div>
 
-
               {/* Videography */}
+
               <motion.div
                 whileHover={{
                   y: -8,
@@ -578,8 +617,8 @@ export default function Contact() {
 
               </motion.div>
 
-
               {/* Weddings */}
+
               <motion.div
                 whileHover={{
                   y: -8,
@@ -605,8 +644,8 @@ export default function Contact() {
 
               </motion.div>
 
-
               {/* Events */}
+
               <motion.div
                 whileHover={{
                   y: -8,
@@ -638,10 +677,7 @@ export default function Contact() {
 
         </section>
 
-
-        {/* =====================================================
-            CTA
-        ===================================================== */}
+        {/* CTA */}
 
         <section className="relative px-6 pb-5 lg:py-28">
 
@@ -662,147 +698,135 @@ export default function Contact() {
               duration: 0.7,
             }}
             className="
-      relative
-      mx-auto
-      max-w-5xl
-      overflow-hidden
-      rounded-3xl
-      bg-gradient-to-br
-      from-[#FFFDF9]
-      via-[#FFF8F0]
-      to-[#F3FAFF]
-      px-6
-      py-14
-      text-center
-      text-[#172033]
-      shadow-2xl
-      sm:px-12
-      border
-      border-[#E8DCCF]/70
-    "
+              relative
+              mx-auto
+              max-w-5xl
+              overflow-hidden
+              rounded-3xl
+              bg-gradient-to-br
+              from-[#FFFDF9]
+              via-[#FFF8F0]
+              to-[#F3FAFF]
+              px-6
+              py-14
+              text-center
+              text-[#172033]
+              shadow-2xl
+              sm:px-12
+              border
+              border-[#E8DCCF]/70
+            "
           >
 
-            {/* ================================================= */}
             {/* SOFT SKIN / PEACH GLOW */}
-            {/* ================================================= */}
 
             <div
               className="
-        absolute
-        -right-24
-        -top-24
-        h-64
-        w-64
-        rounded-full
-        bg-[#F6D7C3]/35
-        blur-3xl
-      "
+                absolute
+                -right-24
+                -top-24
+                h-64
+                w-64
+                rounded-full
+                bg-[#F6D7C3]/35
+                blur-3xl
+              "
             />
 
             <div
               className="
-        absolute
-        -bottom-24
-        -left-24
-        h-64
-        w-64
-        rounded-full
-        bg-[#DFF3FF]/50
-        blur-3xl
-      "
+                absolute
+                -bottom-24
+                -left-24
+                h-64
+                w-64
+                rounded-full
+                bg-[#DFF3FF]/50
+                blur-3xl
+              "
             />
 
-            {/* ================================================= */}
             {/* GOLDEN GLOW */}
-            {/* ================================================= */}
 
             <div
               className="
-        absolute
-        left-1/2
-        top-1/2
-        h-72
-        w-72
-        -translate-x-1/2
-        -translate-y-1/2
-        rounded-full
-        bg-[#C8A96A]/8
-        blur-3xl
-      "
+                absolute
+                left-1/2
+                top-1/2
+                h-72
+                w-72
+                -translate-x-1/2
+                -translate-y-1/2
+                rounded-full
+                bg-[#C8A96A]/8
+                blur-3xl
+              "
             />
 
             <div className="relative z-10">
 
-              {/* ================================================= */}
               {/* STATUS */}
-              {/* ================================================= */}
 
               <div className="mb-5 flex items-center justify-center gap-2">
 
                 <span
                   className="
-            h-2.5
-            w-2.5
-            animate-pulse
-            rounded-full
-            bg-green-500
-            shadow-lg
-            shadow-green-500/30
-          "
+                    h-2.5
+                    w-2.5
+                    animate-pulse
+                    rounded-full
+                    bg-green-500
+                    shadow-lg
+                    shadow-green-500/30
+                  "
                 />
 
                 <span
                   className="
-            text-sm
-            font-medium
-            uppercase
-            tracking-[0.2em]
-            text-green-700
-          "
+                    text-sm
+                    font-medium
+                    uppercase
+                    tracking-[0.2em]
+                    text-green-700
+                  "
                 >
                   Available For Bookings
                 </span>
 
               </div>
 
-              {/* ================================================= */}
               {/* HEADING */}
-              {/* ================================================= */}
 
               <h2
                 className="
-          text-3xl
-          font-bold
-          tracking-tight
-          text-[#172033]
-          sm:text-5xl
-        "
+                  text-3xl
+                  font-bold
+                  tracking-tight
+                  text-[#172033]
+                  sm:text-5xl
+                "
               >
                 Have A Story To Tell?
               </h2>
 
-              {/* ================================================= */}
               {/* DESCRIPTION */}
-              {/* ================================================= */}
 
               <p
                 className="
-          mx-auto
-          mt-5
-          max-w-2xl
-          text-sm
-          leading-7
-          text-[#64748B]
-          sm:text-base
-        "
+                  mx-auto
+                  mt-5
+                  max-w-2xl
+                  text-sm
+                  leading-7
+                  text-[#64748B]
+                  sm:text-base
+                "
               >
                 From intimate moments to grand celebrations, we&apos;re here
                 to turn your memories into timeless visuals.
               </p>
 
-              {/* ================================================= */}
               {/* CALL BUTTON */}
-              {/* ================================================= */}
 
               <div className="mt-8 flex justify-center">
 
@@ -810,31 +834,29 @@ export default function Contact() {
                   href="tel:+918604885021"
                   aria-label="Call us at +91 86048 85021"
                   className="
-            group
-            inline-flex
-            items-center
-            gap-3
-            rounded-full
-            bg-[#22C55E]
-            px-7
-            py-4
-            font-semibold
-            text-white
-            shadow-xl
-            shadow-green-500/25
-            transition-all
-            duration-300
-            hover:-translate-y-1
-            hover:bg-[#16A34A]
-            hover:shadow-2xl
-            hover:shadow-green-500/30
-            active:scale-95
-          "
+                    group
+                    inline-flex
+                    items-center
+                    gap-3
+                    rounded-full
+                    bg-[#22C55E]
+                    px-7
+                    py-4
+                    font-semibold
+                    text-white
+                    shadow-xl
+                    shadow-green-500/25
+                    transition-all
+                    duration-300
+                    hover:-translate-y-1
+                    hover:bg-[#16A34A]
+                    hover:shadow-2xl
+                    hover:shadow-green-500/30
+                    active:scale-95
+                  "
                 >
 
-                  {/* ================================================= */}
                   {/* PHONE ICON */}
-                  {/* ================================================= */}
 
                   <motion.span
                     animate={{
@@ -846,17 +868,17 @@ export default function Contact() {
                       ease: "easeInOut",
                     }}
                     className="
-              flex
-              h-10
-              w-10
-              shrink-0
-              items-center
-              justify-center
-              rounded-full
-              bg-white
-              text-[#16A34A]
-              shadow-md
-            "
+                      flex
+                      h-10
+                      w-10
+                      shrink-0
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-white
+                      text-[#16A34A]
+                      shadow-md
+                    "
                   >
 
                     <svg
@@ -871,27 +893,25 @@ export default function Contact() {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         d="
-                  M22 16.92v3a2 2 0 0 1-2.18 2
-                  19.79 19.79 0 0 1-8.63-3.07
-                  19.5 19.5 0 0 1-6-6
-                  A19.79 19.79 0 0 1 2.12 4.18
-                  2 2 0 0 1 4.11 2h3
-                  a2 2 0 0 1 2 1.72
-                  12.84 12.84 0 0 0 .7 2.81
-                  2 2 0 0 1-.45 2.11L8.09 9.91
-                  a16 16 0 0 0 6 6l1.27-1.27
-                  a2 2 0 0 1 2.11-.45
-                  12.84 12.84 0 0 0 2.81.7
-                  A2 2 0 0 1 22 16.92z
-                "
+                          M22 16.92v3a2 2 0 0 1-2.18 2
+                          19.79 19.79 0 0 1-8.63-3.07
+                          19.5 19.5 0 0 1-6-6
+                          A19.79 19.79 0 0 1 2.12 4.18
+                          2 2 0 0 1 4.11 2h3
+                          a2 2 0 0 1 2 1.72
+                          12.84 12.84 0 0 0 .7 2.81
+                          2 2 0 0 1-.45 2.11L8.09 9.91
+                          a16 16 0 0 0 6 6l1.27-1.27
+                          a2 2 0 0 1 2.11-.45
+                          12.84 12.84 0 0 0 2.81.7
+                          A2 2 0 0 1 22 16.92z
+                        "
                       />
                     </svg>
 
                   </motion.span>
 
-                  {/* ================================================= */}
                   {/* BUTTON TEXT */}
-                  {/* ================================================= */}
 
                   <span className="flex flex-col items-start leading-tight">
 
@@ -909,16 +929,14 @@ export default function Contact() {
 
               </div>
 
-              {/* ================================================= */}
               {/* HINT */}
-              {/* ================================================= */}
 
               <p
                 className="
-          mt-5
-          text-xs
-          text-[#94A3B8]
-        "
+                  mt-5
+                  text-xs
+                  text-[#94A3B8]
+                "
               >
                 Tap to call us directly
               </p>
@@ -929,11 +947,8 @@ export default function Contact() {
 
         </section>
 
-
       </main>
 
-
-      <Footer />
     </>
   );
 }
